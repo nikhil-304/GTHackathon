@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Campaign Insight Report</title>
+    <style>
+        /* Clean, professional styling for WeasyPrint compatibility */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #1f2937;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Header */
+        .header {
+            background: #1e40af;
+            color: white;
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        .subtitle {
+            font-size: 1.125rem;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 3rem;
+        }
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid #1e40af;
+        }
+
+        /* KPI Cards */
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            padding: 1.75rem 1.5rem;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 160px;
+            text-align: center;
+        }
+        .kpi-value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+        }
+        .kpi-label {
+            font-size: 0.875rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        /* Charts */
+        .chart-container {
+            margin: 1.5rem 0 2rem 0;
+            text-align: center;
+            page-break-inside: avoid;
+        }
+        .chart-img {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* Content Boxes */
+        .content-box {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 6px;
+            page-break-inside: avoid;
+        }
+        .summary-box {
+            background: #eff6ff;
+            border-left-color: #1e40af;
+        }
+        .insights-box {
+            background: #fef3c7;
+            border-left-color: #d97706;
+        }
+        .recommendations-box {
+            background: #d1fae5;
+            border-left-color: #059669;
+        }
+        .box-title {
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+        .list {
+            margin: 0;
+            padding-left: 1.75rem;
+            list-style: disc;
+        }
+        .list li {
+            margin-bottom: 0.5rem;
+            color: #374151;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 4rem;
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.875rem;
+            color: #9ca3af;
+            border-top: 2px solid #e5e7eb;
+        }
+
+        /* Page Break */
+        .page-break {
+            page-break-after: page;
+        }
+
+        /* Utility */
+        .text-center { text-align: center; }
+        .mb-2 { margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">InsightForge Report</h1>
+            <p class="subtitle">AI-Powered Campaign Analytics</p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Executive Summary</h2>
+            <div class="content-box summary-box">
+                <p style="font-size: 1rem; line-height: 1.8;">{{ insights.executive_summary }}</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Key Performance Indicators</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="kpi-value">{{ kpis.total_impressions | number_format }}</div>
+                    <div class="kpi-label">Impressions</div>
+                </div>
+                <div class="card">
+                    <div class="kpi-value">{{ kpis.total_clicks | number_format }}</div>
+                    <div class="kpi-label">Clicks</div>
+                </div>
+                <div class="card">
+                    <div class="kpi-value">${{ kpis.total_spend | number_format }}</div>
+                    <div class="kpi-label">Total Spend</div>
+                </div>
+                <div class="card">
+                    <div class="kpi-value">{{ kpis.ctr }}%</div>
+                    <div class="kpi-label">CTR</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section page-break">
+            <h2 class="section-title">Visual Analysis</h2>
+            {% for chart in chart_paths %}
+            <div class="chart-container">
+                <img src="file://{{ chart }}" class="chart-img" alt="Analytics Chart">
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">AI-Generated Insights</h2>
+
+            <div class="content-box insights-box">
+                <div class="box-title">📊 Key Insights</div>
+                <ul class="list">
+                    {% for item in insights.insights %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="content-box recommendations-box">
+                <div class="box-title">💡 Strategic Recommendations</div>
+                <ul class="list">
+                    {% for item in insights.recommendations %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            Generated by InsightForge | {{ generated_at }}
+        </div>
+    </div>
+</body>
+</html>

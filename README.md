@@ -1,157 +1,91 @@
-# InsightForge: The Automated Reporting Engine
+# GroundTruth AI - Campaign Analytics Report Generator
 
-> **Tagline:** A full-stack AI-powered reporting engine that transforms raw CSV campaign logs into beautifully designed, executive-ready PDF or PPTX insights in under one minute.
+**AI-Powered Marketing Insights for Campaign Performance**
 
----
+A professional reporting tool that transforms CSV campaign data into branded PDF reports with AI-generated insights, built for GroundTruth AI Hackathon.
 
-# 1. The Problem (Real World Scenario)
---------------------------------------
+## 🎨 Features
 
-**Context:** In AdTech, Account Managers spend hours every week downloading CSV exports, creating charts manually, and writing summaries for clients. Every report is built from scratch, causing delays and inconsistent output.
+- **GroundTruth AI Branding** - Professional branded reports with authentic company colors (#24D3AE teal, #C4FE24 lime, #18303D dark)
+- **PDF Reports** - Generate beautiful, clean PDF reports with embedded GroundTruth logo
+- **AI Insights** - Powered by Google Gemini for intelligent analysis (optional)
+- **Beautiful Visualizations** - Auto-generated charts using Plotly
+- **Professional Design** - Clean structure with strong visual hierarchy, no gradients
+- **Easy to Use** - Simple drag-and-drop CSV upload interface
 
-**The Pain Point:** This repetitive workflow slows down decision-making. If a campaign underperforms, the delay in reporting may mean wasted spend for days before action is taken.
+## Tech Stack
+- **Frontend**: React 19, TypeScript, Vite, Tailwind CSS v4
+- **Backend**: FastAPI, Python, Pandas, Plotly, WeasyPrint
+- **AI**: Google Gemini (via google-generativeai) - Optional, with smart fallback
 
-**My Solution:** I built **InsightForge**, an automated reporting engine. The user uploads a CSV, and within seconds receives a fully analyzed, beautifully designed PDF (or PPTX fallback) containing KPIs, charts, insights, and anomalies — all generated automatically.
+## Setup & Run
 
----
+### Prerequisites
+- Node.js & npm
+- Python 3.8+
+- Google API Key (optional, for AI insights - [Get it here](https://makersuite.google.com/app/apikey))
 
-# 2. Expected End Result
-------------------------
+### Backend Setup
+1. Navigate to backend:
+   ```bash
+   cd backend
+   ```
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. **Setup API Key (IMPORTANT):**
+   
+   The app works without an API key (uses fallback insights), but for real AI-powered analysis:
+   
+   ```bash
+   # Copy the example file to create your .env file
+   cp .env.example .env
+   ```
+   
+   Then edit `backend/.env` and add your actual Google API key:
+   ```
+   GOOGLE_API_KEY=your_actual_api_key_here
+   ```
+   
+   **Where is the .env file?**
+   - Location: `backend/.env` (in the backend folder, NOT the root folder)
+   - The file should be at the same level as `requirements.txt`
+   - Get your API key from: https://makersuite.google.com/app/apikey
+   
+4. Run server:
+   ```bash
+   uvicorn app.main:app --reload
+   ```
+   Server runs at http://localhost:8000
 
-**For the User:**
+### Frontend Setup
+1. Navigate to frontend:
+   ```bash
+   cd frontend
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Run dev server:
+   ```bash
+   npm run dev
+   ```
+   App runs at http://localhost:5173 (or 5174 if 5173 is in use)
 
-**Input:** Upload a raw CSV file
-**Action:** Click “Generate Report”
-**Output:** A professionally formatted PDF or PPTX containing:
+## Usage
+1. Open http://localhost:5173 in your browser
+2. Upload a CSV file (sample provided in `backend/app/sample_data/sample.csv`)
+3. Click "Generate Report" - AI will analyze your data
+4. View insights and download the branded PDF report
 
-- KPI Cards
-- Time-series and category-based charts
-- Top-performing locations
-- Executive summary
-- Key insights
-- Recommendations
-- Anomalies
+## GroundTruth AI Brand Colors
 
-The output is consistent and ready for client communication.
+The application uses authentic GroundTruth AI brand colors from their official logo:
+- **Teal**: `#24D3AE` - Primary accent color
+- **Lime Green**: `#C4FE24` - Secondary accent color
+- **Light Green**: `#E7FBA8` - Gradient start
+- **Dark Blue-Gray**: `#18303D` - Text and logo color
 
----
-
-# 3. Technical Approach
------------------------
-
-I wanted to build something that feels production-ready, not just a demo script. So I built a clean full-stack pipeline that handles ingestion, processing, AI, and reporting.
-
-### System Architecture (High-Level)
-
-1. **Frontend (React + TypeScript + Vite + TailwindCSS):**
-   Simple UI where users upload CSV files and download the final report.
-
-2. **Backend (FastAPI + Python):**
-   Handles all data ingestion, analysis, chart generation, report rendering, and AI integration.
-
-3. **Data Analysis (Pandas + Plotly):**
-   Extracts KPIs, identifies patterns, and generates modern charts.
-
-4. **AI Layer (LLM Wrapper):**
-   Uses Gemini / Groq / OpenAI (model-agnostic) to generate:
-   - executive summaries
-   - insights
-   - recommendations
-   - anomaly descriptions
-
-   Insights are always grounded in actual data due to strict structured prompts.
-
-5. **Reporting Layer:**
-   **Primary:** HTML + TailwindCSS rendered to PDF via WeasyPrint
-   **Fallback:** PPTX generated through python-pptx
-   This ensures the user always receives a report, even if PDF generation fails.
-
----
-
-# 4. Tech Stack
----------------
-
-**Frontend:**
-React, TypeScript, Vite, TailwindCSS, Axios
-
-**Backend:**
-FastAPI, Pandas, Plotly, Jinja2, WeasyPrint, python-pptx, uuid, dotenv, Uvicorn
-
-**AI Models:**
-Gemini / Groq / OpenAI (interchangeable)
-
-**Other:**
-Modular utilities, safe file handling, strict JSON prompts, chart export pipeline
-
----
-
-# 5. Challenges & Learnings
----------------------------
-
-**Challenge 1: Ensuring Report Generation Never Fails**
-PDF generation can break if HTML or CSS dependencies fail.
-**Solution:** Implemented a full PPTX fallback layer so the report is always produced.
-
-**Challenge 2: AI Hallucinations**
-LLMs sometimes produce insights not grounded in the data.
-**Solution:** Used strict JSON prompts and validated all insights against the computed KPIs.
-
----
-
-# 6. Visual Proof
------------------
-
-Here’s what the system generates:
-
-- Clean charts using Plotly
-- A structured report with KPI cards, charts, and insights
-- A consistent design theme for professional presentation
-- PDF as primary output, PPTX as fallback
-
----
-
-# 7. How to Run
----------------
-
-**Backend**
-
-`cd backend` \
-`pip install -r requirements.txt` \
-`uvicorn app.main:app --reload`\
-
-
-
-**Frontend**
-
-`cd frontend` \
-`npm install` \
-`npm run dev`
-
-
-Open the URL shown in terminal to upload a CSV and generate the report.
-
----
-
-# 8. Folder Structure
----------------------
-
-A simple, clear full-stack layout:
-
-**frontend/** – React app with pages, components, services, and TailwindCSS \
-**backend/** – FastAPI app with analysis, chart generation, PDF/PPTX report generation, templates, and sample data \
-**reports/** – automatically generated reports \
-**templates/** – HTML templates for PDF rendering
-
----
-
-# 9. Summary
-------------
-
-**InsightForge** completely automates reporting for H-001.
-A slow, manual workflow becomes a fast, consistent, AI-driven pipeline.
-
-Upload a CSV -> wait a moment -> download a polished report.
-
-This improves accuracy, reduces workload, and gives Account Managers more time to focus on client strategy.
-
-
+No orange or incorrect colors are used - all colors match the official SVG logo gradient.

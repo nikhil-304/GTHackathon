@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pandas
+plotly
+kaleido
+jinja2
+weasyprint
+python-pptx
+google-generativeai
+python-dotenv
